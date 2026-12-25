@@ -1,0 +1,204 @@
+:root{
+  --ink:#1a1a1a;
+  --ink-muted:rgba(26,26,26,.8);
+  --ink-soft:rgba(26,26,26,.65);
+  --cream:#F2EDE4;
+
+  --t-name:clamp(28px,min(3.4vw,5.8vh),52px);
+  --t-about:clamp(13px,min(1.05vw,1.85vh),14px);
+  --icon-size:clamp(32px,min(3.05vw,5.2vh),44px);
+  --divider-gap:56px;
+  --job-gap:clamp(12px,2vh,20px);
+
+  --page-x:clamp(24px,5vw,72px);
+  --page-y:clamp(32px,6vh,72px);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"IBM Plex Mono", ui-monospace, monospace;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+.page{
+  min-height:100vh;
+  min-height:100dvh;
+  padding:var(--page-y) var(--page-x);
+  display:flex;
+  align-items:center;
+}
+
+.landing{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) 1px minmax(0,1fr);
+  grid-template-rows:auto repeat(5,auto);
+  column-gap:var(--divider-gap);
+  row-gap:clamp(28px,5vh,56px);
+}
+
+.intro-head{grid-column:1;grid-row:1}
+
+/* both columns share one row per job, so "Currently" can end on the iQuasar row */
+.intro-body,
+.experience{
+  grid-row:2 / span 5;
+  display:grid;
+  grid-template-rows:subgrid;
+  row-gap:var(--job-gap);
+}
+
+.intro-body{grid-column:1}
+.experience{grid-column:3}
+
+.intro-body .about{grid-row:1 / span 3}
+.intro-body .about-currently{grid-row:4 / span 2;align-self:end;margin-top:0}
+
+.divider{
+  grid-column:2;
+  grid-row:2 / -1;
+  background:#d3cbbf;
+}
+
+.name{
+  margin:0;
+  font-size:var(--t-name);
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:-.01em;
+  text-transform:uppercase;
+  text-box:trim-start cap alphabetic;
+  color:var(--ink);
+}
+
+.links{
+  display:flex;
+  gap:clamp(12px,1.1vw,18px);
+  margin-top:clamp(12px,1.4vh,18px);
+  /* the glyph is centred at 52% of the circle, so pull the circle left by its 24% inset */
+  margin-left:calc(var(--icon-size) * -.24);
+}
+
+.links a{
+  width:var(--icon-size);
+  height:var(--icon-size);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  background:transparent;
+  transition:background .18s;
+}
+
+.links a svg{
+  width:52%;
+  height:52%;
+  fill:var(--ink);
+  transition:fill .18s;
+}
+
+@media (hover:hover){
+  .links a:hover{background:var(--ink)}
+  .links a:hover svg{fill:var(--cream)}
+}
+
+.about,
+.about-currently{
+  max-width:52ch;
+  font-size:var(--t-about);
+  font-weight:400;
+  line-height:1.75;
+  text-align:left;
+}
+
+.about{
+  margin:0;
+  color:var(--ink);
+}
+
+.about-currently{
+  margin:clamp(16px,2.8vh,28px) 0 0;
+  color:var(--ink-muted);
+}
+
+.about-currently a{
+  color:#7a4a2b;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transition:color .18s;
+}
+
+@media (hover:hover){
+  .about-currently a:hover{color:var(--ink)}
+}
+
+.jobs{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:contents;
+}
+
+.job{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:24px;
+  font-size:var(--t-about);
+  font-weight:400;
+  line-height:1.75;
+}
+
+.org{color:var(--ink)}
+
+.year{
+  text-align:right;
+  color:var(--ink-soft);
+}
+
+.role{
+  grid-column:1 / -1;
+  color:var(--ink-soft);
+}
+
+@media (max-width:799px){
+  :root{
+    --t-name:clamp(26px,7.4vw,38px);
+    --icon-size:clamp(38px,11vw,46px);
+  }
+
+  .landing{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    row-gap:clamp(32px,6vh,48px);
+  }
+
+  .intro-head,
+  .intro-body,
+  .divider,
+  .experience{grid-column:1;grid-row:auto}
+
+  .intro-body,
+  .experience{display:block}
+
+  .intro-body .about-currently{margin-top:clamp(16px,2.8vh,28px)}
+
+  .jobs{
+    display:grid;
+    row-gap:var(--job-gap);
+  }
+
+  .divider{height:1px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important}
+}
